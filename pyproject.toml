@@ -1,0 +1,27 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "spatialmd"
+version = "0.1.0"
+description = "Specificity-aware spatial validation of ligand-receptor axes (MDK->SDC4 benchmark vs DeepCOLOR/Hashimoto 2024)."
+readme = "README.md"
+requires-python = ">=3.9"
+license = { text = "MIT" }
+authors = [{ name = "EO-CRC Spatial Validation Group" }]
+dependencies = [
+    "numpy",
+    "scipy",
+    "pandas",
+]
+
+[project.optional-dependencies]
+plot = ["matplotlib"]
+dev = ["unittest2"]
+
+[project.scripts]
+spatialmd = "spatialmd.cli:main"
+
+[tool.setuptools]
+packages = ["spatialmd", "spatialmd.core", "spatialmd.methods", "spatialmd.sim", "spatialmd.loaders"]

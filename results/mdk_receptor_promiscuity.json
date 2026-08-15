@@ -1,0 +1,186 @@
+{
+  "receptor_panel": [
+    {
+      "receptor": "SDC4",
+      "present": true,
+      "biology": "syndecan-4 -- the receptor claimed by ref [2]; HS-mediated",
+      "observed": 5.437647451262627,
+      "z_label": 6.101756703760452,
+      "p_label": 0.0004997501249375312,
+      "calib_floor": 6.845365311621522,
+      "above_ceiling": false,
+      "clears_calib": false,
+      "specific": false,
+      "n_control": 8
+    },
+    {
+      "receptor": "SDC1",
+      "present": true,
+      "biology": "syndecan-1 paralogue; HS-mediated MDK binding",
+      "observed": 0.8832413491414122,
+      "z_label": 1.115250154945692,
+      "p_label": 0.13693153423288357,
+      "calib_floor": 3.7161568497155795,
+      "above_ceiling": false,
+      "clears_calib": false,
+      "specific": false,
+      "n_control": 8
+    },
+    {
+      "receptor": "SDC2",
+      "present": true,
+      "biology": "syndecan-2 paralogue; HS proteoglycan",
+      "observed": -1.8309341037171714,
+      "z_label": -1.8896844881287649,
+      "p_label": 0.9740129935032483,
+      "calib_floor": 3.5118383225317027,
+      "above_ceiling": false,
+      "clears_calib": false,
+      "specific": false,
+      "n_control": 8
+    },
+    {
+      "receptor": "SDC3",
+      "present": true,
+      "biology": "syndecan-3 (N-syndecan) paralogue; HS-mediated MDK binding",
+      "observed": -0.4445777719999988,
+      "z_label": -0.7197720812966185,
+      "p_label": 0.7541229385307346,
+      "calib_floor": 2.0157304776964673,
+      "above_ceiling": false,
+      "clears_calib": false,
+      "specific": false,
+      "n_control": 8
+    },
+    {
+      "receptor": "GPC2",
+      "present": false,
+      "biology": "glypican-2; HS proteoglycan, MDK-binding"
+    },
+    {
+      "receptor": "CSPG5",
+      "present": false,
+      "biology": "neuroglycan C; CS proteoglycan, MDK-binding"
+    },
+    {
+      "receptor": "PTPRZ1",
+      "present": true,
+      "biology": "RPTP-beta/zeta; CS-chain-dependent MDK receptor",
+      "observed": -1.6891503725656576,
+      "z_label": -2.8289958962732706,
+      "p_label": 1.0,
+      "calib_floor": 3.1002803393390037,
+      "above_ceiling": false,
+      "clears_calib": false,
+      "specific": false,
+      "n_control": 8
+    },
+    {
+      "receptor": "LRP1",
+      "present": true,
+      "biology": "LDL-receptor-related protein 1; highest reported MDK affinity",
+      "observed": 0.7042211458585861,
+      "z_label": 0.2760526221822748,
+      "p_label": 0.36481759120439783,
+      "calib_floor": 0.9445327295673096,
+      "above_ceiling": false,
+      "clears_calib": false,
+      "specific": false,
+      "n_control": 8
+    },
+    {
+      "receptor": "ALK",
+      "present": false,
+      "biology": "anaplastic lymphoma kinase; MDK-activated RTK"
+    },
+    {
+      "receptor": "NOTCH2",
+      "present": true,
+      "biology": "NOTCH2; MDK-driven EMT",
+      "observed": -1.5657653657878787,
+      "z_label": -2.568693962525224,
+      "p_label": 1.0,
+      "calib_floor": 2.663741211433828,
+      "above_ceiling": false,
+      "clears_calib": false,
+      "specific": false,
+      "n_control": 8
+    },
+    {
+      "receptor": "ITGA6",
+      "present": true,
+      "biology": "integrin alpha-6 (alpha6beta1 complex)",
+      "observed": 0.46531529463636323,
+      "z_label": 0.5624945784341415,
+      "p_label": 0.2433783108445777,
+      "calib_floor": 3.7186871313318273,
+      "above_ceiling": false,
+      "clears_calib": false,
+      "specific": false,
+      "n_control": 8
+    },
+    {
+      "receptor": "ITGB1",
+      "present": true,
+      "biology": "integrin beta-1 (alpha4/alpha6 beta1 complexes)",
+      "observed": 6.648635672767671,
+      "z_label": 1.41016434006019,
+      "p_label": 0.0864567716141929,
+      "calib_floor": 2.8018135275431235,
+      "above_ceiling": false,
+      "clears_calib": false,
+      "specific": false,
+      "n_control": 8
+    }
+  ],
+  "summary": {
+    "n_receptors_tested": 9,
+    "sdc4_absz": 6.101756703760452,
+    "sdc4_rank_by_absz": 1,
+    "ranking_by_absz": [
+      "SDC4",
+      "PTPRZ1",
+      "NOTCH2",
+      "SDC2",
+      "ITGB1",
+      "SDC1",
+      "SDC3",
+      "ITGA6",
+      "LRP1"
+    ],
+    "n_receptors_called_specific": 0,
+    "receptors_called_specific": [],
+    "sdc4_specific": false,
+    "paralogue_absz_median": 1.115250154945692,
+    "paralogue_absz_max": 1.8896844881287649,
+    "n_paralogues_exceeding_sdc4": 0,
+    "n_paralogues": 3,
+    "sdc4_uniquely_specific": false
+  },
+  "coexpression_contrast": {
+    "rho_MDK_SDC4": 0.3638895465082803,
+    "rho_MDK_controls": {
+      "EPCAM": 0.3652574296583828,
+      "KRT8": 0.41026961964126285,
+      "KRT18": 0.34771250067669657,
+      "KRT19": 0.41888062966453254,
+      "CDH1": 0.49239411135541905,
+      "CLDN7": 0.4024904536794468,
+      "MKI67": 0.2597739170700222,
+      "TOP2A": 0.20474982636057293
+    },
+    "control_rho_median": 0.3838739416689148,
+    "control_rho_max": 0.49239411135541905,
+    "n_controls_matching_or_exceeding_SDC4": 5,
+    "controls_matching_or_exceeding_SDC4": {
+      "EPCAM": 0.3652574296583828,
+      "KRT8": 0.41026961964126285,
+      "KRT19": 0.41888062966453254,
+      "CDH1": 0.49239411135541905,
+      "CLDN7": 0.4024904536794468
+    },
+    "n_controls": 8,
+    "p_label_permutation": 0.0,
+    "sdc4_distinguishable_from_epithelium": false
+  }
+}

@@ -1,0 +1,84 @@
+%% Supplementary Material
+%% Companion to: "A composition-aware specificity ladder controls spatial
+%% confounding in ligand--receptor axis inference"
+%% (c_module_method_paper.tex)
+
+\documentclass[11pt,a4paper]{article}
+\usepackage{booktabs}
+\usepackage{amsmath,amssymb}
+\usepackage{xspace}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\newcommand{\tool}{spatialmd\xspace}
+\begin{document}
+
+\title{Supplementary Material\\to ``A composition-aware specificity ladder
+controls spatial confounding in ligand--receptor axis inference''}
+\author{[Author names to be inserted]}
+\date{}
+\maketitle
+
+\section*{Note S1. Calibration-floor stress-test configuration (R\&R \#3)}
+\label{note:s1}
+The ``not specific'' verdict could in principle be an artefact of how the
+calibration floor is constructed. The floor was therefore stress-tested along
+four independent axes on the same GeoMx GSE281413 data:
+\begin{enumerate}
+  \item \textbf{Calibration percentile:} 90 / 95 / 99.
+  \item \textbf{Permutation count:} 500 / 1000 / 2000.
+  \item \textbf{Floor definition:} shipped (\texttt{zscore}---95th-pct of control $|z|$)
+        vs legacy (\texttt{observed}---95th-pct of control observed statistics).
+  \item \textbf{Control-gene set:} full panel vs generic epithelial subset (8 genes).
+\end{enumerate}
+Across all 39 target-configuration combinations (13 unique configs $\times$ 3
+targets), the MDK niche association never flips to ``specific''
+(\texttt{n\_specific\_flips = 0}, \texttt{verdict\_stable = True}).
+As a two-sided control, the three positive axes (CSF1$\to$CSF1R,
+TGFA$\to$EGFR, PDGFA$\to$PDGFRB) retain ``specific'' across all 27
+configurations (\texttt{positive\_stable = True}, 0 losses). The full
+per-configuration floors and $|z|$ values are in
+\texttt{results/calib\_floor\_sensitivity.json}.
+
+\section*{Table S1. Positive-control axes on GSE281413 (receptor-density target)}
+\label{tab:positive}
+\begin{center}
+\begin{tabular}{lcccccc}
+  \toprule
+  Axis & observed & $z$ & $p$ & Calib.\ floor & Specific \\
+  \midrule
+  CSF1 $\to$ CSF1R & +2.57 & +6.79 & $<$0.001 & 3.71 & Yes \\
+  TGFA $\to$ EGFR   & +1.55 & +4.63 & $<$0.001 & 1.70 & Yes \\
+  PDGFA $\to$ PDGFRB& +5.29 & +3.64 & $<$0.001 & 2.25 & Yes \\
+  \midrule
+  \multicolumn{6}{l}{Non-specific axes (8): full statistics in
+    \texttt{results/positive\_example.json}} \\
+  \bottomrule
+\end{tabular}
+\end{center}
+
+\section*{Table S2. MDK co-expression: SDC4 vs generic epithelial markers (Spearman $\rho$, GSE281413, 110 ROIs)}
+\label{tab:coexpr}
+\begin{center}
+\begin{tabular}{lcc}
+  \toprule
+  Gene & $\rho$(MDK, gene) & $\geq \rho$(MDK, SDC4)? \\
+  \midrule
+  CDH1   & +0.492 & Yes \\
+  KRT19  & +0.419 & Yes \\
+  KRT8   & +0.410 & Yes \\
+  CLDN7  & +0.402 & Yes \\
+  EPCAM  & +0.365 & Yes (=) \\
+  \textbf{SDC4} & +0.364 & --- (reference) \\
+  KRT18  & +0.348 & No \\
+  MKI67  & +0.260 & No \\
+  TOP2A  & +0.205 & No \\
+  \bottomrule
+\end{tabular}
+\end{center}
+\noindent
+Five of eight generic epithelial markers co-vary with MDK at least as tightly as
+SDC4 does. The SDC4--MDK correlation itself is highly significant by permutation
+($p < 0.001$), but this is indistinguishable from generic epithelial
+co-expression, consistent with MDK acting as a generic epithelial/proliferation
+marker rather than a targeted SDC4 signalling partner.
+
+\end{document}

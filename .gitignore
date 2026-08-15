@@ -1,0 +1,20 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.eggs/
+build/
+dist/
+.pytest_cache/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Local env
+.venv/
+venv/
+env/
+
+# Results are regenerable; keep JSON outputs tracked but ignore large intermediates
+*.log

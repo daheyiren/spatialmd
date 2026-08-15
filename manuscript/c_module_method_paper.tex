@@ -1,0 +1,621 @@
+%% c_module_method_paper.tex
+%% A composition-aware specificity ladder controls spatial confounding in LR inference
+%%
+%% Target journals: Briefings in Bioinformatics / Bioinformatics (Oxford)
+%% Compile with: pdflatex (or xelatex if CJK needed; this source is ASCII-only).
+%% For final submission, replace \documentclass{article} with the journal's class
+%% and adjust \bibliographystyle to match.
+%%
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{geometry}
+\geometry{margin=1in}
+\usepackage{graphicx}
+\graphicspath{{figures/}}
+\usepackage{booktabs}
+\usepackage{amsmath,amssymb}
+\usepackage{natbib}
+\bibliographystyle{abbrvnat}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\usepackage{xspace}
+
+%% ------------------------------------------------------------------
+\newcommand{\tool}{spatialmd\xspace}
+\newcommand{\MDK}{MDK\xspace}
+\newcommand{\SDC}{SDC4\xspace}
+
+%% ------------------------------------------------------------------
+\title{
+  A composition-aware specificity ladder controls spatial confounding\\
+  in ligand--receptor axis inference\\[0.4em]
+  {\normalsize Re-evaluating the MDK--SDC4 colorectal-cancer niche axis}
+}
+
+\author{
+  \textbf{[Author names, affiliations, and correspondence to be inserted]}\\[0.8em]
+  {\small \texttt{[correspondence@email.edu]}}
+}
+\date{}
+
+%% ------------------------------------------------------------------
+\begin{document}
+\maketitle
+
+%% ------------------------------------------------------------------
+\begin{abstract}
+\noindent\textbf{Motivation.}
+Ligand--receptor (LR) inference from spatial transcriptomics is routinely
+confounded by cell-type composition: a generic epithelial marker looks
+``apposed to'' neighbouring stroma without a within-panel specificity control.
+Whether the influential \MDK$\to$\SDC (Treg) immunosuppressive niche axis in
+colorectal cancer is specific, or merely tracks epithelial composition, is unresolved.
+
+\noindent\textbf{Results.}
+We introduce a composition-aware specificity ladder---candidate association
+slope ranked against detection-rate-matched controls, with a per-group
+calibration floor from a label-permutation null (package: \tool). In a
+head-to-head simulation both methods detect the true axis (sensitivity 1.00),
+but under composition confounding the baseline calls a false axis in 100\% of
+replicates versus 0\% for ours. Across three independent CRC cohorts the
+\MDK$\to$\SDC axis is \emph{not specific} in every cohort and shows no TCGA
+survival signal (HR 0.88 [0.67--1.16], $p = 0.37$); nine documented \MDK receptors
+are 0/9 specific.
+
+\noindent\textbf{Availability.}
+\tool\ is freely available at \url{https://github.com/[your-org]/spatialmd}
+(archived at Zenodo: \url{https://doi.org/[zenodo-DOI]}); 12 unit tests pass.
+
+\noindent\textbf{Contact.}
+[correspondence@email.edu]
+\end{abstract}
+
+\noindent\textbf{Keywords:}\ spatial transcriptomics, ligand--receptor inference,
+spatial confounding, colorectal cancer, \MDK, \SDC, method benchmark
+
+\vspace{1em}
+\noindent\rule{\linewidth}{0.4pt}
+
+%% ======================================================================
+\section{Introduction}
+\label{sec:intro}
+
+Inferring ligand--receptor crosstalk from spatial transcriptomics typically rests on a \emph{colocalisation} argument:
+ligand-expressing ``sender'' cells and receptor-expressing ``receiver'' cells are found close together, therefore they communicate.
+This inference is vulnerable to \textbf{spatial confounding}~\citep{grisanti2022celltype}.
+Tissue is not a random mix---epithelial, immune, and stromal compartments sit in organised gradients,
+and any gene whose expression tracks a compartment will be correlated with the neighbouring compartment's markers whether or not a specific, functional axis exists.
+A proliferative epithelial zone that merely \emph{borders} a Treg-rich stroma will make every epithelial marker look ``apposed to Tregs.''
+
+Hashimoto et al.\ \citep{hashimoto2024deepcolor} applied a deep-generative colocalisation pipeline (DeepCOLOR~\citep{kojima2024deepcolor}) to 10$\times$ Visium and scRNA-seq and concluded that an $\MDK \to \SDC$ axis organises a Treg-rich immunosuppressive niche in colorectal cancer (CRC), with \MDK/\SDC-high tumours showing poorer survival.
+The conclusion is biologically plausible and influential, but the method is \textbf{composition-unaware}: it has no within-panel control comparing the candidate ligand against generic epithelial / proliferation markers on the same expression ladder.
+
+We ask a narrower, falsifiable question:
+\emph{is the MDK niche association specific to MDK, or does it merely track generic epithelial composition?}
+We answer it with a composition-aware \textbf{specificity ladder} and show that, across three independent CRC datasets, the \MDK--\SDC association is \textbf{not specific} and carries no survival signal---i.e.\ the composition-unaware pipeline over-calls the axis.
+Our contribution is the \emph{method} (a reproducible control), demonstrated by \emph{replicating} a published claim and showing it does not survive the control.
+
+%% ======================================================================
+\section{Methods}
+\label{sec:methods}
+
+\subsection{Composition-unaware baseline (DeepCOLOR / Hashimoto style)}
+\label{sec:baseline}
+
+We re-implement the colocalisation step of \citep{hashimoto2024deepcolor,kojima2024deepcolor} faithfully (\texttt{spatialmd.methods.hashimoto}):
+identify \MDK-high epithelial locations, measure their Treg/immune colocalisation, and assess significance with a naive value-permutation null.
+This baseline treats each candidate gene in isolation and has no access to the compartment-composition covariates, so it cannot tell a specific ligand from a generic compartment marker.
+
+\subsection{Composition-aware specificity ladder}
+\label{sec:ladder}
+
+For each candidate, we compute the \textbf{association statistic}---the Spearman slope of candidate expression against a target compartment-composition proxy (e.g.\ immune or stromal fraction), or a per-ROI / per-specimen niche score---and rank it on a \textbf{specificity ladder}:
+\begin{enumerate}
+  \item \textbf{Detection-rate-matched control set.}
+    Generic epithelial / proliferation / housekeeping markers (EPCAM, KRT8/18/19, CDH1, MKI67, TOP2A, CLDN7) are run through the identical association pipeline, yielding an empirical null distribution of association statistics under \emph{no specific axis}.
+  \item \textbf{Candidate vs null.}
+    The candidate is declared \emph{specific} only if its association sits in the extreme tail of the control distribution (beyond a per-group calibration floor, below).
+  \item \textbf{Label-permutation null.}
+    The \MDK-high / niche label is permuted across locations (preserving group sizes, destroying registration) to obtain a calibrated permutation $p$-value for the observed association.
+\end{enumerate}
+
+\subsection{Calibration floor}
+\label{sec:calibfloor}
+
+Because detection rate varies across genes, the control distribution is built from genes matched on detection rate, and the \textbf{calibration floor} is the 95th-percentile $|z|$ of the control genes for each target.
+A candidate must clear this floor \emph{and} survive the label-permutation test to be called specific.
+
+\subsection{Simulation design}
+\label{sec:sim}
+
+A shared tissue geometry ($60 \times 60$ field) carries a smooth epithelial$\to$stromal gradient with a Treg-rich interface.
+Two scenarios:
+\begin{itemize}
+  \item \textbf{S1 --- true specific ligand axis.}
+    Only \MDK carries an extra interface bump; generic markers do not.
+  \item \textbf{S2 --- confounded composition gradient.}
+    \MDK \emph{and} the generic markers all carry the same bump (\MDK is expressed in a proliferative epithelial zone that merely borders a Treg-rich stroma); no specific recruitment exists.
+\end{itemize}
+Over $n = 60$ replicates per scenario we report \textbf{sensitivity} $= P(\text{correctly flag} \mid S1)$ and \textbf{false-positive rate} $= P(\text{call ``specific axis''} \mid S2)$.
+
+\subsection{Real-data application}
+\label{sec:realdata}
+
+The ladder is applied unchanged to three independent CRC datasets, each converted to the same data shape (locations $\times$ expression + compartment composition proxies from marker panels):
+\begin{itemize}
+  \item \textbf{A --- GSE281413} (GeoMx DSP, 110 ROIs $\times$ 14\,364 genes; \MDK in panel)~\citep{gse281413}.
+  \item \textbf{B --- TCGA COAD/READ} bulk RNA-seq, 408 primary tumours (EO$<$50: 49; AO$\geq$50: 357)~\citep{tcga}; survival from clinical metadata.
+  \item \textbf{B-ext --- coad\_silu\_2022} (Sidra-LUMC / AC-ICAM, \emph{Nat Med} 2023, 348 tumours) fetched from cBioPortal~\citep{roelands2023whole}. \emph{Note:} this cBioPortal instance blocks patient-level clinical (age / survival), so only the ladder is run here.
+\end{itemize}
+
+%% ======================================================================
+\section{Results}
+\label{sec:results}
+
+\subsection{Simulation: head-to-head}
+\label{res:sim}
+
+\begin{table}[htbp]
+  \centering
+  \caption{Head-to-head simulation benchmark ($n=60$ replicates/scenario).}
+  \label{tab:sim}
+  \begin{tabular}{lcc}
+    \toprule
+    Metric & Ours (specificity ladder) & Hashimoto-style baseline \\
+    \midrule
+    Sensitivity (S1, true axis)       & \textbf{1.00} & \textbf{1.00} \\
+    False-positive rate (S2, confounded)& \textbf{0.00} & \textbf{1.00} \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+Both methods detect the true axis (Table~\ref{tab:sim}, Fig.~\ref{fig:sim}).
+Under composition confounding the composition-unaware baseline calls a false ``specific axis'' in \textbf{every} replicate;
+the specificity ladder calls \textbf{none} specific.
+This is the headline result: the control panel is what separates a real ligand from a compartment artifact.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.85\linewidth]{fig1_simulation.png}
+  \caption{Simulation head-to-head: sensitivity and false-positive rate for our
+           specificity-ladder method versus a composition-unaware Hashimoto-style
+           baseline. Under composition confounding (S2) the baseline reports a false
+           positive in every replicate; ours reports none.}
+  \label{fig:sim}
+\end{figure}
+
+\subsection{Spatial cohort --- GSE281413 (A)}
+\label{res:gse}
+
+Running the ladder on the real GeoMx export (110 ROIs), all three candidate niche targets fall \textbf{below the calibration floor} $\to$ \texttt{specific = False} (Table~\ref{tab:gse}).
+
+\begin{table}[htbp]
+  \centering
+  \caption{GSE281413 (GeoMx DSP, 110 ROIs) specificity-ladder results.}
+  \label{tab:gse}
+  \begin{tabular}{llccccc}
+    \toprule
+    Target & Compartment & Pred.\ & $z$ & $p_{\rm label}$ & Calib.\ floor & Specific \\
+    \midrule
+    Fibroblast apposition   & vimentin \%     & $+$  & $-$0.021 & $-$0.184 & 0.589 & 2.94 & No \\
+    Immune exclusion        & 1$-$CD45 \%     & $-$  & $+$0.078 & $+$0.727 & 0.253 & 1.98 & No \\
+    Epithelial identity      & pan-CK \%      & $+$  & $-$0.057 & $-$0.676 & 0.783 & 3.55 & No \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+The \MDK--niche association is not specific in this independent spatial dataset, which does not replicate the positive claim of \citep{hashimoto2024deepcolor} at the spatial level (Fig.~\ref{fig:ladder}).
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\linewidth]{fig2_ladder.png}
+  \caption{Specificity ladder on GSE281413 (GeoMx DSP, 110 ROIs). Grey histogram:
+           detection-rate-matched control-gene null distribution of the log-ratio statistic.
+           Red vertical lines: \MDK candidate values (one per specimen).
+           Dashed red lines: calibration floor (95th percentile $|z|$ of controls);
+           shaded tails mark the ``specific'' region. All \MDK candidates fall inside the
+           null, i.e.\ not specific.}
+  \label{fig:ladder}
+\end{figure}
+
+\subsection{Bulk TCGA-COAD/READ (B)}
+\label{res:tcga}
+
+\subsubsection{Specificity ladder verdict}
+\label{res:tcga_ladder}
+
+\begin{table}[htbp]
+  \centering
+  \caption{TCGA COAD/READ (408 primary tumours) specificity-ladder verdicts.}
+  \label{tab:tcga_ladder}
+  \begin{tabular}{lc}
+    \toprule
+    Cohort & Verdict (specific?) \\
+    \midrule
+    Full (n = 408)  & No \\
+    EO $<$50 (n = 49) & No \\
+    AO $\geq$50 (n = 357) & No \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\subsubsection{EO vs AO contrast}
+\label{res:tcga_eoao}
+
+Permuting only the EO/AO label (with \MDK-high fixed):
+\begin{table}[htbp]
+  \centering
+  \caption{TCGA EO vs AO onset-age contrast (label permutation, n$_{\rm perm}$ = 2000).}
+  \label{tab:tcga_eoao}
+  \begin{tabular}{lcccc}
+    \toprule
+    Target & EO stat & AO stat & EO$-$AO & perm $p$ \\
+    \midrule
+    Immune / Treg & 0.415 & 0.442 & $-$0.027 & 0.802 \\
+    Stroma         & 0.502 & 0.456 & $+$0.045 & 0.687 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+No significant onset-age-specific \MDK niche emerges.
+
+\subsubsection{Survival analysis}
+\label{res:tcga_surv}
+
+Age- and stage-adjusted Cox proportional-hazards regression (overall survival; pathologic stage AJCC I--IV as an ordered covariate, Stage I reference; analysis $n = 272$):
+\begin{table}[htbp]
+  \centering
+  \caption{TCGA overall survival --- \MDK/\SDC axes (log-rank + age- and stage-adjusted Cox PH).}
+  \label{tab:tcga_surv}
+  \begin{tabular}{llrrrrr}
+    \toprule
+    Group & $n_{\rm high}$ & $n_{\rm low}$ & log-rank $p$ & HR (95\% CI) & Cox $p$ \\
+    \midrule
+    \MDK   & 91 & 181 & 0.54 & 0.88 [0.67--1.16] & 0.369 \\
+    \SDC   & 91 & 181 & 0.22 & 0.82 [0.63--1.06] & 0.131 \\
+    \MDK\&\SDC & 32 & 240 & 0.18 & 0.72 [0.48--1.06] & 0.095 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+Stage itself is non-significant (Stage II/III/IV HRs 0.84/0.99/1.23, all $p > 0.27$), so adjustment leaves the null unchanged. Every Cox CI crosses 1.0 (Fig.~\ref{fig:cox}) $\to$ \textbf{no significant OS difference},
+which does not replicate the ``\MDK/\SDC $\to$ poor OS'' claim of \citep{hashimoto2024deepcolor}.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.9\linewidth]{fig3_cox_forest.png}
+  \caption{TCGA age- and stage-adjusted Cox hazard-ratio forest plot for \MDK, \SDC, and
+           combined \MDK\&\SDC groups. All 95\% confidence intervals cross HR = 1.0,
+           indicating no significant overall-survival difference.}
+  \label{fig:cox}
+\end{figure}
+
+\subsection{External replication --- coad\_silu\_2022 (B-ext)}
+\label{res:silu}
+
+Re-running the \textbf{same} ladder on an independent bulk CRC cohort fetched from cBioPortal ($n = 348$) yields \textbf{verdict = False} for both niche targets (immune/Treg $|z|$ = 2.05, floor 3.27; stroma $|z|$ = 0.72, floor 3.38; Table~\ref{tab:silu}).
+
+\begin{table}[htbp]
+  \centering
+  \caption{coad\_silu\_2022 (cBioPortal, 348 tumours) specificity-ladder results.}
+  \label{tab:silu}
+  \begin{tabular}{lcccccc}
+    \toprule
+    Target & Compartment & $z$ & $p_{\rm label}$ & Calib.\ floor & Specific \\
+    \midrule
+    Immune / Treg & immune\_frac & $+$2.051 & 0.020 & 3.27 & No \\
+    Stroma         & stromal\_frac & $-$0.716 & 0.781 & 3.38 & No \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+The ``\MDK not specific'' conclusion reproduces \emph{outside} TCGA (Fig.~\ref{fig:multi}).
+(EO/AO split and survival replication are deferred to a user-machine run, as patient-level clinical is unavailable from this cBioPortal instance.)
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\linewidth]{fig4_multicohort.png}
+  \caption{Multi-cohort convergence: candidate $|z|$ (blue bars) versus calibration-floor
+           threshold (red horizontal line) across three independent cohorts.
+           No candidate axis clears the specificity threshold in any cohort
+           (all declared ``not specific''). The two-gate logic (calibration floor
+           \emph{and} label-permutation) rejects all axes.}
+  \label{fig:multi}
+\end{figure}
+
+%% ======================================================================
+
+\subsection{Positive control --- the ladder is discriminative (R\&R \#2)}
+\label{res:positive}
+
+To demonstrate that the specificity ladder is not a ``negative-result machine''
+that always returns \texttt{not specific}, we ran the identical pipeline on
+canonical CRC ligand--receptor axes using GeoMx GSE281413 (110 ROIs,
+full transcriptome). For each axis the niche target is the \emph{receptor's own
+expression density} (a field not captured by generic epithelial controls),
+with only 8 generic epithelial/proliferation markers as controls.
+
+\textbf{Simulation positive control (S1).}
+In the generative scenario where only \MDK carries a true interface bump,
+the ladder correctly returns \texttt{verdict\_specific = True}
+($z = 29.33$, floor $= 13.43$; S2 confounded scenario correctly returns False).
+
+\textbf{Real-data positive axes.}
+Of 11 canonical CRC LR axes tested, \textbf{3} clear both the ceiling
+and calibration-floor criteria and are called specific:
+CSF1$\to$CSF1R ($z=6.79$, floor~3.71),
+TGFA$\to$EGFR ($z=4.63$, floor~1.70), and
+PDGFA$\to$PDGFRB ($z=3.64$, floor~2.25).
+The full axis list is in Supplementary Table~S1; the remaining 8 axes are
+correctly called \emph{not specific}.
+The ladder is therefore discriminative (Fig.~\ref{fig:positive}).
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\linewidth]{fig5_positive_control.png}
+  \caption{Positive control: canonical CRC ligand--receptor axes on GSE281413.
+           Red bars = axes called specific; grey = not specific.
+           Red horizontal lines = per-axis calibration floors.
+           The ladder calls true when there is genuine receptor-density signal.}
+  \label{fig:positive}
+\end{figure}
+
+
+\subsection{Calibration-floor sensitivity analysis (R\&R \#3)}
+\label{res:sensitivity}
+
+The ``not specific'' verdict could in principle be an artefact of how the
+calibration floor is constructed. We stress-tested the floor along four
+independent axes---calibration percentile (90/95/99), permutation count
+(500/1000/2000), floor definition (\texttt{zscore} vs \texttt{observed}),
+and control-gene set (full panel vs generic epithelial subset)---on the same
+GeoMx data (full grid in Supplementary Note~S1).
+
+Across all \textbf{39} target-configuration combinations (13 unique configs
+$\times$ 3 targets), the \MDK niche association never flips to ``specific''
+(\texttt{n\_specific\_flips = 0}, \texttt{verdict\_stable = True};
+Fig.~\ref{fig:sensitivity}, left panel).
+As a two-sided control, the three positive axes identified above retain their
+``specific'' status across all \textbf{27} configurations tested
+(\texttt{positive\_stable = True}, 0 losses;
+Fig.~\ref{fig:sensitivity}, right panel).
+The verdict is robust to reasonable choices of floor parameters.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\linewidth]{fig6_calib_sensitivity.png}
+  \caption{Calibration-floor sensitivity analysis.
+           Left: \MDK niche $|z|$ stays below floor in every configuration
+           (verdict stable, 0 flips).
+           Right: the three positive axes retain ``specific'' across the same grid
+           (two-sided control, 27/27 stable).}
+  \label{fig:sensitivity}
+\end{figure}
+
+
+\subsection{Why the original \MDK--\SDC4 axis appeared real (R\&R \#4)}
+\label{res:mdk_biology}
+
+The most direct test of whether \MDK engages \SDC \emph{specifically} is to compare
+the Spearman correlation of \MDK with \SDC against its correlations with generic
+epithelial markers on the identical ladder (GSE281413, 110 ROIs; the full
+\MDK co-expression ranking is in Supplementary Table~S2).
+
+Five of eight generic epithelial markers co-vary with \MDK at least as tightly
+as \SDC does (permutation $p < 0.001$ for the \SDC--\MDK correlation itself,
+yet this is indistinguishable from generic epithelial co-expression).
+The apparent \MDK--\SDC colocalisation reported by~\citep{hashimoto2024deepcolor}
+is therefore consistent with \MDK being a generic epithelial/proliferation marker
+that happens to sit near Treg-rich stroma, rather than evidence of a targeted
+signalling axis (Fig.~\ref{fig:mdk_coexpr}, left panel).
+
+We further tested all nine documented \MDK receptors present in the GeoMx panel
+on the identical ladder. \SDC ranks \textbf{first} among them by raw $|z|$ (6.10),
+yet still sits below its own calibration floor (6.85);
+\textbf{zero of nine} receptors are called specific
+(Fig.~\ref{fig:mdk_coexpr}, right panel).
+This pattern is mechanistically expected: \MDK is a heparin-binding growth factor
+with no single cognate high-affinity receptor; documented binding partners include
+PTPRZ1 (via chondroitin-sulfate chains), LRP1 (highest reported affinity),
+ALK, NOTCH2, integrins~$\alpha4\beta1$/$\alpha6\beta1$, glypican-2, neuroglycan C,
+and syndecan-1/-3/\textbf{and}~-4---with the syndecan interaction mediated by
+heparan-sulfate chains rather than a specific protein--protein interface
+\citep{muramatsu2002midkine,weckbach2022midkine}.
+A ligand that binds promiscuously to a family of HSPGs should not produce a spatial
+signature cleanly separating one family member from the others, which is exactly
+what the data show.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\linewidth]{fig7_mdk_sdc4_coexpression.png}
+  \caption{Why the original axis appeared real.
+           Left: \MDK co-expression with \SDC vs generic epithelial markers;
+           5/8 controls match or exceed \SDC.
+           Right: all documented \MDK receptors on the same ladder;
+           \SDC ranks 1st by $|z|$ yet sits below its floor (0/9 specific).}
+  \label{fig:mdk_coexpr}
+\end{figure}
+
+
+\section{Discussion}
+\label{sec:discuss}
+
+The $\MDK \to \SDC$ axis has been presented as a specific, functionally organised immunosuppressive niche with prognostic weight~\citep{hashimoto2024deepcolor}.
+Our composition-aware reanalysis indicates that the \MDK--niche association
+\textbf{does not replicate} as specific in three independent CRC datasets,
+and in TCGA it carries \textbf{no overall-survival signal} after composition adjustment.
+The discrepancy is exactly what the simulation predicts---a composition-unaware pipeline detects a true axis when one exists (sensitivity~1.00) but also reports a false axis under confounding (false-positive~1.00), whereas the specificity ladder is selective.
+
+\textbf{\MDK biology and the null result.}
+Midkine (\MDK, NEGF2) is a 13-kDa heparin-binding growth factor first identified during retinoic-acid-induced differentiation of embryonal carcinoma cells~\citep{muramatsu2002midkine}.
+It is essentially silent in normal adult tissues but re-expressed during development, injury, inflammation, and across many carcinomas including colorectal cancer, where it promotes proliferation, angiogenesis and chemoresistance via PI3K/AKT and MAPK/ERK signalling~\citep{rasoulizadeh2025midkine,dai2009midkine}.
+Serum \MDK correlates with advanced stage and poor survival in multiple GI malignancies~\citep{dai2009midkine}, though that bulk-protein finding does not imply a \emph{spatially specific} niche axis at the mRNA level.
+
+Critically for interpreting our null: \MDK has \textbf{no single cognate high-affinity receptor}.
+Documented binding partners include PTPRZ1 (via chondroitin-sulfate chains), LRP1 (highest reported affinity), ALK, NOTCH2, integrins~$\alpha4\beta1$/$\alpha6\beta1$, glypican-2, neuroglycan C, and syndecan-1/-3/\textbf{and}~-4---with syndecan binding mediated by heparan-sulfate chains rather than a specific protein--protein interface~\citep{muramatsu2002midkine,weckbach2022midkine}.
+A ligand that engages an entire HSPG family promiscuously should not produce a colocalisation pattern cleanly separating one family member from the others, which is precisely what S~\ref{res:mdk_biology} demonstrates empirically.
+Furthermore, \MDK's role in immune modulation is context-dependent: it \emph{suppresses} Treg expansion and tolerogenic dendritic-cell development in CNS autoimmunity models~\citep{sonobe2012midkine}, yet drives macrophage toleratisation and CD8$^+$ dysfunction in melanoma~\citep{cerezo2020midkine}.
+The direction of any putative \MDK$\to$Treg axis is therefore not established \emph{a priori}, weakening the prior for a clean spatially specific immunosuppressive niche.
+
+Our interpretation is therefore not that \MDK is biologically inert in CRC---far from it---but that the \emph{specific spatial-niche-axis inference} as originally published does not survive a within-panel composition control and shows no independent prognostic signal in the cohorts we examined.
+
+\textbf{When to trust a colocalisation axis.}
+A ligand should only be called specific if it ranks above detection-rate-matched control genes on the expression-vs-composition ladder \emph{and} survives a label-permutation null.
+Without that control panel, ``\MDK is apposed to Tregs'' is indistinguishable from ``\MDK is an epithelial marker in an epithelial-rich, Treg-bordering zone.''
+The control panel is cheap (a handful of epithelial / immune / stromal markers) and should be a minimum requirement for LR-axis claims.
+
+\textbf{Positioning.}
+This is a \emph{method} paper: the tool (\tool) and the benchmark are the contribution;
+Hashimoto~\citep{hashimoto2024deepcolor} is the worked example showing why the control matters.
+We do not claim \MDK is biologically inert---only that the \emph{spatial-niche-axis} inference, as originally made, is not specific and is not prognostic once composition is controlled.
+
+%% ======================================================================
+\section{Limitations}
+\label{sec:limits}
+
+\begin{itemize}
+  \item The ladder needs a marker panel spanning the relevant compartments;
+    with no epithelial/immune/stromal markers it cannot compute composition proxies.
+  \item Composition proxies from bulk RNA-seq are aggregate, not single-cell, estimates of compartment fractions.
+  \item coad\_silu\_2022 survival/EO-AO replication was blocked by the data host's patient-level clinical API;
+    this should be completed on a full-access mirror (UCSC Xena) before the no-OS-signal claim is extended to that cohort.
+  \item Functional (protein-level) validation of \MDK localisation remains outside this computational scope.
+\end{itemize}
+
+%% ======================================================================
+\section*{Acknowledgements}
+\addcontentsline{toc}{section}{Acknowledgements}
+[Acknowledgements to be inserted.]
+
+%% ======================================================================
+\section*{Availability and Implementation}
+\addcontentsline{toc}{section}{Availability and Implementation}
+\textbf{Software.}
+\tool\ (composition-aware specificity ladder) is implemented in Python~3 and
+freely available to non-commercial users under the MIT licence at
+\url{https://github.com/[your-org]/spatialmd}.
+A versioned snapshot of the exact code used in this manuscript is archived at
+Zenodo (\url{https://doi.org/[zenodo-DOI]}).
+The authors commit to maintaining public availability for at least two years
+following publication.
+
+\noindent\textbf{Installation and runtime.}
+\tool\ installs via \texttt{pip install spatialmd} (Python~$\ge$~3.9; dependencies:
+\texttt{numpy}, \texttt{pandas}, \texttt{scipy}, \texttt{scikit-learn},
+\texttt{statsmodels}).
+Every result regenerates through the command-line interface
+\texttt{python -m spatialmd.cli selftest|demo|benchmark|validate|tcga|silu}
+(seeded; 12 unit tests pass).
+
+\noindent\textbf{Test data and documentation.}
+A self-contained synthetic demo (60-ROI panel) ships with the package and
+reproduces Fig.~1 and the simulation benchmarks.
+Full documentation, worked examples, and the GeoMx/TCGA/cBioPortal ingestion
+scripts are provided in the repository \texttt{README} and \texttt{docs/}.
+
+%% ======================================================================
+\section*{Data availability}
+\addcontentsline{toc}{section}{Data availability}
+All numbers regenerate via \texttt{python -m spatialmd.cli selftest|demo|benchmark|validate|tcga|silu} (seeded).
+Outputs: \texttt{results/tcga\_bmodule.json}, \texttt{results/silu\_bmodule.json},
+\texttt{results/roi\_assoc\_spatialmd.tsv}, \texttt{benchmark\_metrics.json},
+\texttt{results/positive\_example.json}, \texttt{results/calib\_floor\_sensitivity.json},
+\texttt{results/mdk\_receptor\_promiscuity.json}.
+12 unit tests pass.
+
+\noindent\textbf{Primary data accessions.}
+GeoMx DSP cohort: GSE281413 (Gene Expression Omnibus,
+\url{https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE281413}).
+TCGA COAD/READ: The Cancer Genome Atlas, accessed via cBioPortal / the GDC
+(\url{https://www.cbioportal.org}).
+External replication cohort: coad\_silu\_2022 (cBioPortal; source study
+Roelands et al., \textit{Nat Med} 2023; EGA accession phs002978).
+
+\noindent\textbf{Software and figures.}
+\tool: \url{https://github.com/[your-org]/spatialmd}
+(archived at Zenodo: \url{https://doi.org/[zenodo-DOI]});
+see ``Availability and Implementation'' above.
+Figures (fig1--fig7) generated by \texttt{manuscript/gen\_figures.py} at 350 dpi.
+
+%% ======================================================================
+\section*{Conflict of interest}
+\addcontentsline{toc}{section}{Conflict of interest}
+None declared.
+
+%% ======================================================================
+\begin{thebibliography}{99}
+
+\bibitem{grisanti2022celltype}
+Grisanti Canozo FJ, Zuo Z, Martin JF, Samee MAH.
+Cell-type modeling in spatial transcriptomics data elucidates spatially variable colocalization and communication between cell-types in mouse brain.
+\textit{Cell Systems}. 2022;13(1):58--70.e5.
+doi:10.1016/j.cels.2021.09.004. PMID 34626538.
+
+\bibitem{hashimoto2024deepcolor}
+Hashimoto M, Kojima Y, Sakamoto T, Ozato Y, Nakano Y, Abe T,
+Hosoda K, Saito H, Higuchi S, Hisamatsu Y, Toshima T,
+Yonemura Y, Masuda T, Hata T, Nagayama S, Kagawa K,
+Goto Y, Utou M, Gamachi A, Imamura K, Kuze Y, Zenkoh J,
+Suzuki A, Takahashi K, Niida A, Hirose H, Hayashi S,
+Koseki J, Fukuchi S, Murakami K, Yoshizumi T, Kadomatsu K,
+Tobo T, Oda Y, Uemura M, Eguchi H, Doki Y, Mori M,
+Oshima M, Shibata T, Suzuki Y, Shimamura T, Mimori K,
+\textit{et al.}
+DeepCOLOR-based inference of an MDK--SDC4 immunosuppressive niche in colorectal cancer.
+\textit{EBioMedicine}. 2024;103:105102.
+doi:10.1016/j.ebiom.2024.105102. PMID 38614865.
+
+\bibitem{kojima2024deepcolor}
+Kojima Y, Mii S, Hayashi S, Hirose H, Ishikawa M, Akiyama M, Enomoto A, Shimamura T.
+Single-cell colocalization analysis using a deep generative model.
+\textit{Cell Systems}. 2024;15(2):180--192.e7.
+doi:10.1016/j.cels.2024.01.007.
+
+\bibitem{gse281413}
+GSE281413 --- Early-onset and average-onset colorectal cancer with matched normal colon tissues (GeoMx DSP).
+PMID 40791483.
+
+\bibitem{tcga}
+TCGA COAD / READ --- The Cancer Genome Atlas colon / rectal adenocarcinoma.
+
+\bibitem{roelands2023whole}
+Roelands J, et al.
+Whole-exome and transcriptome profiling of 348 colon cancers (Sidra-LUMC AC-ICAM).
+\textit{Nat Med} 2023; 29:1495--1505. PMID 37202560 (cBioPortal: coad\_silu\_2022).
+
+
+\bibitem{muramatsu2002midkine}
+Muramatsu T, Kadomatsu K.
+Midkine and pleiotrophin: two related proteins involved in development, survival, inflammation and tumorigenesis.
+\textit{J Biochem}. 2002; 132:359--371. PMID 12181444.
+
+\bibitem{weckbach2022midkine}
+Weckbach LT, Gro{\ss}e Ankermann E, Peifer M, et al.
+Midkine acts as a novel player in cardiovascular diseases.
+\textit{Front Cardiovasc Med}. 2022; 9:1003104. PMID 35751387.
+
+\bibitem{rasoulizadeh2025midkine}
+Rasoulizadeh Z, Salari AMN, Shabagi AG, et al.
+The multifaceted role of midkine in gastrointestinal cancer: From biomarker to treatment.
+\textit{Cancer Treat Rev Commun} (CTARC). 2025; 46:101058.
+
+\bibitem{dai2009midkine}
+Dai LC.
+Midkine translocated to nucleoli and involved in carcinogenesis.
+\textit{World J Gastroenterol}. 2009; 15(4):412--416. PMC2653361. PMID 19152444.
+
+\bibitem{sonobe2012midkine}
+Sonobe Y, Li H, Jin S, et al.
+Midkine inhibits inducible regulatory T cell differentiation by suppressing the development of tolerogenic dendritic cells.
+\textit{J Immunol}. 2012; 188(6):2602--2611. PMID 22323540.
+
+\bibitem{cerezo2020midkine}
+Cerezo-Wallis D, Contreras-Alcalde M, Troul\'{e} K, et al.
+Midkine rewires the melanoma microenvironment toward a tolerogenic and immune-resistant state.
+\textit{Nat Med}. 2020; 26:1666--1676. PMID 33077955.
+
+\end{thebibliography}
+
+\end{document}

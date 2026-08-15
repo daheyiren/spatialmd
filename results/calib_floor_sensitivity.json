@@ -1,0 +1,862 @@
+{
+  "grid": {
+    "percentile_x_nperm": [
+      {
+        "percentile": 90.0,
+        "n_perm": 500,
+        "floor_def": "zscore",
+        "control_set": "full",
+        "targets": [
+          {
+            "target": "Fibroblast apposition (vimentin %)",
+            "observed": -0.021212121212121182,
+            "z": -0.2592814894184888,
+            "floor": 2.852096383603378,
+            "above_ceiling": false,
+            "clears_calib": false,
+            "specific": false,
+            "n_control": 34
+          },
+          {
+            "target": "Immune exclusion (1 - CD45 %)",
+            "observed": 0.07777777777777772,
+            "z": 0.7333333333264191,
+            "floor": 1.3599999999871764,
+            "above_ceiling": false,
+            "clears_calib": false,
+            "specific": false,
+            "n_control": 34
+          },
+          {
+            "target": "Epithelial identity (pan-CK %)",
+            "observed": -0.05656565656565657,
+            "z": -0.587013706324103,
+            "floor": 2.5778187497571623,
+            "above_ceiling": false,
+            "clears_calib": false,
+            "specific": false,
+            "n_control": 34
+          }
+        ]
+      },
+      {
+        "percentile": 90.0,
+        "n_perm": 1000,
+        "floor_def": "zscore",
+        "control_set": "full",
+        "targets": [
+          {
+            "target": "Fibroblast apposition (vimentin %)",
+            "observed": -0.021212121212121182,
+            "z": -0.2057886527892704,
+            "floor": 2.715406369731593,
+            "above_ceiling": false,
+            "clears_calib": false,
+            "specific": false,
+            "n_control": 34
+          },
+          {
+            "target": "Immune exclusion (1 - CD45 %)",
+            "observed": 0.07777777777777772,
+            "z": 0.7565599678707492,
+            "floor": 1.390221425237426,
+            "above_ceiling": false,
+            "clears_calib": false,
+            "specific": false,
+            "n_control": 34
+          },
+          {
+            "target": "Epithelial identity (pan-CK %)",
+            "observed": -0.05656565656565657,
+            "z": -0.6442276097551342,
+            "floor": 2.4768806070180447,
+            "above_ceiling": false,
+            "clears_calib": false,
+            "specific": false,
+            "n_control": 34
+          }
+        ]
+      },
+      {
+        "percentile": 90.0,
+        "n_perm": 2000,
+        "floor_def": "zscore",
+        "control_set": "full",
+        "targets": [
+          {
+            "target": "Fibroblast apposition (vimentin %)",
+            "observed": -0.021212121212121182,
+            "z": -0.1837978299630827,
+            "floor": 2.714576900022742,
+            "above_ceiling": false,
+            "clears_calib": false,
+            "specific": false,
+            "n_control": 34
+          },
+          {
+            "target": "Immune exclusion (1 - CD45 %)",
+            "observed": 0.07777777777777772,
+            "z": 0.7274916249095837,
+            "floor": 1.3588742645100107,
+            "above_ceiling": false,
+            "clears_calib": false,
+            "specific": false,
+            "n_control": 34
+          },
+          {
+            "target": "Epithelial identity (pan-CK %)",
+            "observed": -0.05656565656565657,
+            "z": -0.6756285020743615,
+            "floor": 2.525370414235287,
+            "above_ceiling": false,
+            "clears_calib": false,
+            "specific": false,
+            "n_control": 34
+          }
+        ]
+      },
+      {
+        "percentile": 95.0,
+        "n_perm": 500,
+        "floor_def": "zscore",
+        "control_set": "full",
+        "targets": [
+          {
+            "target": "Fibroblast apposition (vimentin %)",
+            "observed": -0.021212121212121182,
+            "z": -0.2592814894184888,
+            "floor": 3.078967686844554,
+            "above_ceiling": false,
+            "clears_calib": false,
+            "specific": false,
+            "n_control": 34
+          },
+          {
+            "target": "Immune exclusion (1 - CD45 %)",
+            "observed": 0.07777777777777772,
+            "z": 0.7333333333264191,
+            "floor": 1.979999999981331,
+            "above_ceiling": false,
+            "clears_calib": false,
+            "specific": false,
+            "n_control": 34
+          },
+          {
+            "target": "Epithelial identity (pan-CK %)",
+            "observed": -0.05656565656565657,
+            "z": -0.587013706324103,
+            "floor": 3.6059413388480634,
+            "above_ceiling": false,
+            "clears_calib": false,
+            "specific": false,
+            "n_control": 34
+          }
+        ]
+      },
+      {
+        "percentile": 95.0,
+        "n_perm": 1000,
+        "floor_def": "zscore",
+        "control_set": "full",
+        "targets": [
+          {
+            "target": "Fibroblast apposition (vimentin %)",
+            "observed": -0.021212121212121182,
+            "z": -0.2057886527892704,
+            "floor": 2.934997919964045,
+            "above_ceiling": false,
+            "clears_calib": false,
+            "specific": false,
+            "n_control": 34
+          },
+          {
+            "target": "Immune exclusion (1 - CD45 %)",
+            "observed": 0.07777777777777772,
+            "z": 0.7565599678707492,
+            "floor": 2.0162017256976,
+            "above_ceiling": false,
+            "clears_calib": false,
+            "specific": false,
+            "n_control": 34
+          },
+          {
+            "target": "Epithelial identity (pan-CK %)",
+            "observed": -0.05656565656565657,
+            "z": -0.6442276097551342,
+            "floor": 3.4591329619336197,
+            "above_ceiling": false,
+            "clears_calib": false,
+            "specific": false,
+            "n_control": 34
+          }
+        ]
+      },
+      {
+        "percentile": 95.0,
+        "n_perm": 2000,
+        "floor_def": "zscore",
+        "control_set": "full",
+        "targets": [
+          {
+            "target": "Fibroblast apposition (vimentin %)",
+            "observed": -0.021212121212121182,
+            "z": -0.1837978299630827,
+            "floor": 2.936020068652961,
+            "above_ceiling": false,
+            "clears_calib": false,
+            "specific": false,
+            "n_control": 34
+          },
+          {
+            "target": "Immune exclusion (1 - CD45 %)",
+            "observed": 0.07777777777777772,
+            "z": 0.7274916249095837,
+            "floor": 1.9842500925286166,
+            "above_ceiling": false,
+            "clears_calib": false,
+            "specific": false,
+            "n_control": 34
+          },
+          {
+            "target": "Epithelial identity (pan-CK %)",
+            "observed": -0.05656565656565657,
+            "z": -0.6756285020743615,
+            "floor": 3.549690460241847,
+            "above_ceiling": false,
+            "clears_calib": false,
+            "specific": false,
+            "n_control": 34
+          }
+        ]
+      },
+      {
+        "percentile": 99.0,
+        "n_perm": 500,
+        "floor_def": "zscore",
+        "control_set": "full",
+        "targets": [
+          {
+            "target": "Fibroblast apposition (vimentin %)",
+            "observed": -0.021212121212121182,
+            "z": -0.2592814894184888,
+            "floor": 3.5003001071496,
+            "above_ceiling": false,
+            "clears_calib": false,
+            "specific": false,
+            "n_control": 34
+          },
+          {
+            "target": "Immune exclusion (1 - CD45 %)",
+            "observed": 0.07777777777777772,
+            "z": 0.7333333333264191,
+            "floor": 2.294660681493396,
+            "above_ceiling": false,
+            "clears_calib": false,
+            "specific": false,
+            "n_control": 34
+          },
+          {
+            "target": "Epithelial identity (pan-CK %)",
+            "observed": -0.05656565656565657,
+            "z": -0.587013706324103,
+            "floor": 3.6059413388480634,
+            "above_ceiling": false,
+            "clears_calib": false,
+            "specific": false,
+            "n_control": 34
+          }
+        ]
+      },
+      {
+        "percentile": 99.0,
+        "n_perm": 1000,
+        "floor_def": "zscore",
+        "control_set": "full",
+        "targets": [
+          {
+            "target": "Fibroblast apposition (vimentin %)",
+            "observed": -0.021212121212121182,
+            "z": -0.2057886527892704,
+            "floor": 3.342810798967174,
+            "above_ceiling": false,
+            "clears_calib": false,
+            "specific": false,
+            "n_control": 34
+          },
+          {
+            "target": "Immune exclusion (1 - CD45 %)",
+            "observed": 0.07777777777777772,
+            "z": 0.7565599678707492,
+            "floor": 2.3260229496907154,
+            "above_ceiling": false,
+            "clears_calib": false,
+            "specific": false,
+            "n_control": 34
+          },
+          {
+            "target": "Epithelial identity (pan-CK %)",
+            "observed": -0.05656565656565657,
+            "z": -0.6442276097551342,
+            "floor": 3.4591329619336197,
+            "above_ceiling": false,
+            "clears_calib": false,
+            "specific": false,
+            "n_control": 34
+          }
+        ]
+      },
+      {
+        "percentile": 99.0,
+        "n_perm": 2000,
+        "floor_def": "zscore",
+        "control_set": "full",
+        "targets": [
+          {
+            "target": "Fibroblast apposition (vimentin %)",
+            "observed": -0.021212121212121182,
+            "z": -0.1837978299630827,
+            "floor": 3.3472716675376573,
+            "above_ceiling": false,
+            "clears_calib": false,
+            "specific": false,
+            "n_control": 34
+          },
+          {
+            "target": "Immune exclusion (1 - CD45 %)",
+            "observed": 0.07777777777777772,
+            "z": 0.7274916249095837,
+            "floor": 2.268377054866384,
+            "above_ceiling": false,
+            "clears_calib": false,
+            "specific": false,
+            "n_control": 34
+          },
+          {
+            "target": "Epithelial identity (pan-CK %)",
+            "observed": -0.05656565656565657,
+            "z": -0.6756285020743615,
+            "floor": 3.549690460241847,
+            "above_ceiling": false,
+            "clears_calib": false,
+            "specific": false,
+            "n_control": 34
+          }
+        ]
+      }
+    ],
+    "floor_definition": [
+      {
+        "percentile": 95.0,
+        "n_perm": 2000,
+        "floor_def": "zscore",
+        "control_set": "full",
+        "targets": [
+          {
+            "target": "Fibroblast apposition (vimentin %)",
+            "observed": -0.021212121212121182,
+            "z": -0.1837978299630827,
+            "floor": 2.936020068652961,
+            "above_ceiling": false,
+            "clears_calib": false,
+            "specific": false,
+            "n_control": 34
+          },
+          {
+            "target": "Immune exclusion (1 - CD45 %)",
+            "observed": 0.07777777777777772,
+            "z": 0.7274916249095837,
+            "floor": 1.9842500925286166,
+            "above_ceiling": false,
+            "clears_calib": false,
+            "specific": false,
+            "n_control": 34
+          },
+          {
+            "target": "Epithelial identity (pan-CK %)",
+            "observed": -0.05656565656565657,
+            "z": -0.6756285020743615,
+            "floor": 3.549690460241847,
+            "above_ceiling": false,
+            "clears_calib": false,
+            "specific": false,
+            "n_control": 34
+          }
+        ]
+      },
+      {
+        "percentile": 95.0,
+        "n_perm": 2000,
+        "floor_def": "observed",
+        "control_set": "full",
+        "targets": [
+          {
+            "target": "Fibroblast apposition (vimentin %)",
+            "observed": -0.021212121212121182,
+            "z": -0.1837978299630827,
+            "floor": 0.20940340909090888,
+            "above_ceiling": false,
+            "clears_calib": false,
+            "specific": false,
+            "n_control": 34
+          },
+          {
+            "target": "Immune exclusion (1 - CD45 %)",
+            "observed": 0.07777777777777772,
+            "z": 0.7274916249095837,
+            "floor": 0.10717588253670701,
+            "above_ceiling": false,
+            "clears_calib": true,
+            "specific": false,
+            "n_control": 34
+          },
+          {
+            "target": "Epithelial identity (pan-CK %)",
+            "observed": -0.05656565656565657,
+            "z": -0.6756285020743615,
+            "floor": 0.2969696969696969,
+            "above_ceiling": false,
+            "clears_calib": true,
+            "specific": false,
+            "n_control": 34
+          }
+        ]
+      }
+    ],
+    "control_set": [
+      {
+        "percentile": 95.0,
+        "n_perm": 2000,
+        "floor_def": "zscore",
+        "control_set": "full",
+        "targets": [
+          {
+            "target": "Fibroblast apposition (vimentin %)",
+            "observed": -0.021212121212121182,
+            "z": -0.1837978299630827,
+            "floor": 2.936020068652961,
+            "above_ceiling": false,
+            "clears_calib": false,
+            "specific": false,
+            "n_control": 34
+          },
+          {
+            "target": "Immune exclusion (1 - CD45 %)",
+            "observed": 0.07777777777777772,
+            "z": 0.7274916249095837,
+            "floor": 1.9842500925286166,
+            "above_ceiling": false,
+            "clears_calib": false,
+            "specific": false,
+            "n_control": 34
+          },
+          {
+            "target": "Epithelial identity (pan-CK %)",
+            "observed": -0.05656565656565657,
+            "z": -0.6756285020743615,
+            "floor": 3.549690460241847,
+            "above_ceiling": false,
+            "clears_calib": false,
+            "specific": false,
+            "n_control": 34
+          }
+        ]
+      },
+      {
+        "percentile": 95.0,
+        "n_perm": 2000,
+        "floor_def": "zscore",
+        "control_set": "generic",
+        "targets": [
+          {
+            "target": "Fibroblast apposition (vimentin %)",
+            "observed": -0.021212121212121182,
+            "z": -0.1837978299630827,
+            "floor": 3.3472716675376573,
+            "above_ceiling": false,
+            "clears_calib": false,
+            "specific": false,
+            "n_control": 8
+          },
+          {
+            "target": "Immune exclusion (1 - CD45 %)",
+            "observed": 0.07777777777777772,
+            "z": 0.7274916249095837,
+            "floor": 1.1980128240179886,
+            "above_ceiling": false,
+            "clears_calib": false,
+            "specific": false,
+            "n_control": 8
+          },
+          {
+            "target": "Epithelial identity (pan-CK %)",
+            "observed": -0.05656565656565657,
+            "z": -0.6756285020743615,
+            "floor": 3.549690460241847,
+            "above_ceiling": false,
+            "clears_calib": false,
+            "specific": false,
+            "n_control": 8
+          }
+        ]
+      }
+    ]
+  },
+  "n_specific_flips": 0,
+  "verdict_stable": true,
+  "positive_axis_grid": [
+    {
+      "target": "PDGFA->PDGFRB",
+      "observed": 5.294706666000002,
+      "z": 3.671547308575216,
+      "floor": 2.193090050957713,
+      "above_ceiling": true,
+      "clears_calib": true,
+      "specific": true,
+      "n_control": 8,
+      "percentile": 90.0,
+      "n_perm": 500,
+      "axis": "PDGFA->PDGFRB"
+    },
+    {
+      "target": "PDGFA->PDGFRB",
+      "observed": 5.294706666000002,
+      "z": 3.6613865250974365,
+      "floor": 2.237163136999916,
+      "above_ceiling": true,
+      "clears_calib": true,
+      "specific": true,
+      "n_control": 8,
+      "percentile": 90.0,
+      "n_perm": 1000,
+      "axis": "PDGFA->PDGFRB"
+    },
+    {
+      "target": "PDGFA->PDGFRB",
+      "observed": 5.294706666000002,
+      "z": 3.6377106865307627,
+      "floor": 2.2370163742717124,
+      "above_ceiling": true,
+      "clears_calib": true,
+      "specific": true,
+      "n_control": 8,
+      "percentile": 90.0,
+      "n_perm": 2000,
+      "axis": "PDGFA->PDGFRB"
+    },
+    {
+      "target": "PDGFA->PDGFRB",
+      "observed": 5.294706666000002,
+      "z": 3.671547308575216,
+      "floor": 2.208131074300197,
+      "above_ceiling": true,
+      "clears_calib": true,
+      "specific": true,
+      "n_control": 8,
+      "percentile": 95.0,
+      "n_perm": 500,
+      "axis": "PDGFA->PDGFRB"
+    },
+    {
+      "target": "PDGFA->PDGFRB",
+      "observed": 5.294706666000002,
+      "z": 3.6613865250974365,
+      "floor": 2.2522647080460088,
+      "above_ceiling": true,
+      "clears_calib": true,
+      "specific": true,
+      "n_control": 8,
+      "percentile": 95.0,
+      "n_perm": 1000,
+      "axis": "PDGFA->PDGFRB"
+    },
+    {
+      "target": "PDGFA->PDGFRB",
+      "observed": 5.294706666000002,
+      "z": 3.6377106865307627,
+      "floor": 2.2518924520730117,
+      "above_ceiling": true,
+      "clears_calib": true,
+      "specific": true,
+      "n_control": 8,
+      "percentile": 95.0,
+      "n_perm": 2000,
+      "axis": "PDGFA->PDGFRB"
+    },
+    {
+      "target": "PDGFA->PDGFRB",
+      "observed": 5.294706666000002,
+      "z": 3.671547308575216,
+      "floor": 2.2201638929741843,
+      "above_ceiling": true,
+      "clears_calib": true,
+      "specific": true,
+      "n_control": 8,
+      "percentile": 99.0,
+      "n_perm": 500,
+      "axis": "PDGFA->PDGFRB"
+    },
+    {
+      "target": "PDGFA->PDGFRB",
+      "observed": 5.294706666000002,
+      "z": 3.6613865250974365,
+      "floor": 2.2643459648828825,
+      "above_ceiling": true,
+      "clears_calib": true,
+      "specific": true,
+      "n_control": 8,
+      "percentile": 99.0,
+      "n_perm": 1000,
+      "axis": "PDGFA->PDGFRB"
+    },
+    {
+      "target": "PDGFA->PDGFRB",
+      "observed": 5.294706666000002,
+      "z": 3.6377106865307627,
+      "floor": 2.2637933143140505,
+      "above_ceiling": true,
+      "clears_calib": true,
+      "specific": true,
+      "n_control": 8,
+      "percentile": 99.0,
+      "n_perm": 2000,
+      "axis": "PDGFA->PDGFRB"
+    },
+    {
+      "target": "CSF1->CSF1R",
+      "observed": 2.569142396728247,
+      "z": 7.099993811067645,
+      "floor": 3.7734615700870564,
+      "above_ceiling": true,
+      "clears_calib": true,
+      "specific": true,
+      "n_control": 8,
+      "percentile": 90.0,
+      "n_perm": 500,
+      "axis": "CSF1->CSF1R"
+    },
+    {
+      "target": "CSF1->CSF1R",
+      "observed": 2.569142396728247,
+      "z": 6.7665640195739964,
+      "floor": 3.7865244057584917,
+      "above_ceiling": true,
+      "clears_calib": true,
+      "specific": true,
+      "n_control": 8,
+      "percentile": 90.0,
+      "n_perm": 1000,
+      "axis": "CSF1->CSF1R"
+    },
+    {
+      "target": "CSF1->CSF1R",
+      "observed": 2.569142396728247,
+      "z": 6.793224323379377,
+      "floor": 3.667643979842346,
+      "above_ceiling": true,
+      "clears_calib": true,
+      "specific": true,
+      "n_control": 8,
+      "percentile": 90.0,
+      "n_perm": 2000,
+      "axis": "CSF1->CSF1R"
+    },
+    {
+      "target": "CSF1->CSF1R",
+      "observed": 2.569142396728247,
+      "z": 7.099993811067645,
+      "floor": 3.8137233076107564,
+      "above_ceiling": true,
+      "clears_calib": true,
+      "specific": true,
+      "n_control": 8,
+      "percentile": 95.0,
+      "n_perm": 500,
+      "axis": "CSF1->CSF1R"
+    },
+    {
+      "target": "CSF1->CSF1R",
+      "observed": 2.569142396728247,
+      "z": 6.7665640195739964,
+      "floor": 3.825940286276303,
+      "above_ceiling": true,
+      "clears_calib": true,
+      "specific": true,
+      "n_control": 8,
+      "percentile": 95.0,
+      "n_perm": 1000,
+      "axis": "CSF1->CSF1R"
+    },
+    {
+      "target": "CSF1->CSF1R",
+      "observed": 2.569142396728247,
+      "z": 6.793224323379377,
+      "floor": 3.7057033226945544,
+      "above_ceiling": true,
+      "clears_calib": true,
+      "specific": true,
+      "n_control": 8,
+      "percentile": 95.0,
+      "n_perm": 2000,
+      "axis": "CSF1->CSF1R"
+    },
+    {
+      "target": "CSF1->CSF1R",
+      "observed": 2.569142396728247,
+      "z": 7.099993811067645,
+      "floor": 3.8459326976297166,
+      "above_ceiling": true,
+      "clears_calib": true,
+      "specific": true,
+      "n_control": 8,
+      "percentile": 99.0,
+      "n_perm": 500,
+      "axis": "CSF1->CSF1R"
+    },
+    {
+      "target": "CSF1->CSF1R",
+      "observed": 2.569142396728247,
+      "z": 6.7665640195739964,
+      "floor": 3.857472990690552,
+      "above_ceiling": true,
+      "clears_calib": true,
+      "specific": true,
+      "n_control": 8,
+      "percentile": 99.0,
+      "n_perm": 1000,
+      "axis": "CSF1->CSF1R"
+    },
+    {
+      "target": "CSF1->CSF1R",
+      "observed": 2.569142396728247,
+      "z": 6.793224323379377,
+      "floor": 3.7361507969763212,
+      "above_ceiling": true,
+      "clears_calib": true,
+      "specific": true,
+      "n_control": 8,
+      "percentile": 99.0,
+      "n_perm": 2000,
+      "axis": "CSF1->CSF1R"
+    },
+    {
+      "target": "TGFA->EGFR",
+      "observed": 1.5457307930549438,
+      "z": 4.57249696770622,
+      "floor": 1.8320002984624824,
+      "above_ceiling": true,
+      "clears_calib": true,
+      "specific": true,
+      "n_control": 8,
+      "percentile": 90.0,
+      "n_perm": 500,
+      "axis": "TGFA->EGFR"
+    },
+    {
+      "target": "TGFA->EGFR",
+      "observed": 1.5457307930549438,
+      "z": 4.619792121906968,
+      "floor": 1.737159537106429,
+      "above_ceiling": true,
+      "clears_calib": true,
+      "specific": true,
+      "n_control": 8,
+      "percentile": 90.0,
+      "n_perm": 1000,
+      "axis": "TGFA->EGFR"
+    },
+    {
+      "target": "TGFA->EGFR",
+      "observed": 1.5457307930549438,
+      "z": 4.630359123422068,
+      "floor": 1.703629661629741,
+      "above_ceiling": true,
+      "clears_calib": true,
+      "specific": true,
+      "n_control": 8,
+      "percentile": 90.0,
+      "n_perm": 2000,
+      "axis": "TGFA->EGFR"
+    },
+    {
+      "target": "TGFA->EGFR",
+      "observed": 1.5457307930549438,
+      "z": 4.57249696770622,
+      "floor": 1.8320002984624824,
+      "above_ceiling": true,
+      "clears_calib": true,
+      "specific": true,
+      "n_control": 8,
+      "percentile": 95.0,
+      "n_perm": 500,
+      "axis": "TGFA->EGFR"
+    },
+    {
+      "target": "TGFA->EGFR",
+      "observed": 1.5457307930549438,
+      "z": 4.619792121906968,
+      "floor": 1.737159537106429,
+      "above_ceiling": true,
+      "clears_calib": true,
+      "specific": true,
+      "n_control": 8,
+      "percentile": 95.0,
+      "n_perm": 1000,
+      "axis": "TGFA->EGFR"
+    },
+    {
+      "target": "TGFA->EGFR",
+      "observed": 1.5457307930549438,
+      "z": 4.630359123422068,
+      "floor": 1.703629661629741,
+      "above_ceiling": true,
+      "clears_calib": true,
+      "specific": true,
+      "n_control": 8,
+      "percentile": 95.0,
+      "n_perm": 2000,
+      "axis": "TGFA->EGFR"
+    },
+    {
+      "target": "TGFA->EGFR",
+      "observed": 1.5457307930549438,
+      "z": 4.57249696770622,
+      "floor": 1.8320002984624824,
+      "above_ceiling": true,
+      "clears_calib": true,
+      "specific": true,
+      "n_control": 8,
+      "percentile": 99.0,
+      "n_perm": 500,
+      "axis": "TGFA->EGFR"
+    },
+    {
+      "target": "TGFA->EGFR",
+      "observed": 1.5457307930549438,
+      "z": 4.619792121906968,
+      "floor": 1.737159537106429,
+      "above_ceiling": true,
+      "clears_calib": true,
+      "specific": true,
+      "n_control": 8,
+      "percentile": 99.0,
+      "n_perm": 1000,
+      "axis": "TGFA->EGFR"
+    },
+    {
+      "target": "TGFA->EGFR",
+      "observed": 1.5457307930549438,
+      "z": 4.630359123422068,
+      "floor": 1.703629661629741,
+      "above_ceiling": true,
+      "clears_calib": true,
+      "specific": true,
+      "n_control": 8,
+      "percentile": 99.0,
+      "n_perm": 2000,
+      "axis": "TGFA->EGFR"
+    }
+  ],
+  "n_positive_configs": 27,
+  "n_positive_losses": 0,
+  "positive_stable": true
+}
